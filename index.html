@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efec">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>الشيفتات والمرتب</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root {
+  --ink: #251f21; --ink2: #585254; --ink4: #c0bebf;
+  --hairline: #eae9ea; --teal: #73a89a; --red: #ed313e;
+  --page: #ffffff; --sand: #f4efec;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--sand);
+  color: var(--ink);
+  font-family: "Segoe UI", "Noto Kufi Arabic", "Cairo", system-ui, sans-serif;
+  font-size: 15px; line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+.shell { max-width: 640px; margin: 0 auto; background: var(--page); min-height: 100vh; padding: 20px 20px 48px; }
+h1 { font-size: 26px; font-weight: 700; margin: 8px 0 6px; }
+.intro { color: var(--ink2); margin: 0 0 14px; font-size: 14px; }
+
+.install {
+  background: var(--sand); border-radius: 12px; padding: 12px 14px; margin: 0 0 14px;
+  font-size: 14px; color: var(--ink);
+}
+.install b { display: block; margin-bottom: 4px; }
+.install ol { margin: 6px 0 0; padding-inline-start: 20px; color: var(--ink2); }
+.install .dismiss { background: none; border: 0; color: var(--ink2); font: inherit; text-decoration: underline; padding: 6px 0 0; cursor: pointer; }
+
+nav.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--hairline); margin-bottom: 14px; }
+nav.tabs button {
+  appearance: none; border: 0; background: none; font: inherit; color: var(--ink2);
+  padding: 10px 14px; min-height: 44px; cursor: pointer;
+}
+nav.tabs button[aria-current="true"] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--teal); }
+@media (max-width: 400px) { nav.tabs button { padding: 10px 9px; font-size: 14px; } }
+
+h2 { font-size: 19px; margin: 22px 0 8px; }
+h2 .sub { display: block; font-size: 12px; font-weight: 400; color: var(--ink2); }
+.card { background: var(--sand); border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 14px; }
+.card.warn b { color: var(--ink); }
+.card.danger { background: #fdeeef; }
+.card.danger b { color: var(--red); }
+
+table.facts { width: 100%; border-collapse: collapse; margin: 4px 0; }
+table.facts td { padding: 8px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+table.facts td:first-child { color: var(--ink2); }
+table.facts td:last-child { text-align: end; font-weight: 600; }
+table.facts td:last-child.known { color: var(--teal); }
+
+.rows { margin: 4px 0; }
+.row { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+.row .nm { font-weight: 600; }
+.row .dt { color: var(--ink2); font-size: 13px; font-weight: 400; }
+.row .vl { font-weight: 700; white-space: nowrap; }
+.row .vl.known { color: var(--teal); }
+
+button.btn {
+  display: block; width: 100%; border: 0; border-radius: 10px; font: inherit; font-weight: 700;
+  padding: 13px 16px; margin: 8px 0; cursor: pointer; min-height: 48px;
+}
+button.btn.primary { background: var(--ink); color: #fff; }
+button.btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--hairline); }
+button.btn.ghost { background: none; color: var(--ink2); text-decoration: underline; min-height: 40px; padding: 8px; width: auto; }
+button.btn:disabled { opacity: 0.5; }
+.btnrow { display: flex; gap: 10px; flex-wrap: wrap; }
+.btnrow button.btn { width: auto; }
+
+label.field { display: block; margin: 12px 0; }
+label.field span { display: block; color: var(--ink2); font-size: 13px; margin-bottom: 4px; }
+input[type=text], input[type=number], input[type=time] {
+  width: 100%; border: 1px solid var(--hairline); border-radius: 8px; font: inherit;
+  padding: 10px 12px; background: #fff; color: var(--ink);
+}
+input[type=time] { direction: ltr; text-align: left; }
+.choices { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 12px; }
+.choices button {
+  border: 1px solid var(--hairline); background: #fff; border-radius: 8px; font: inherit;
+  padding: 9px 14px; min-height: 44px; cursor: pointer; color: var(--ink);
+}
+.choices button.on { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 700; }
+.choicelabel { color: var(--ink2); font-size: 13px; margin: 8px 0 2px; }
+
+.monthnav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0 2px; }
+.monthnav button { border: 1px solid var(--hairline); background: #fff; border-radius: 8px; font: inherit; padding: 9px 12px; min-height: 44px; cursor: pointer; color: var(--ink); }
+.monthnav button:disabled { color: var(--ink4); }
+.monthnav .period { font-weight: 700; text-align: center; font-size: 15px; }
+
+.caption { color: var(--ink2); font-size: 13px; margin: 8px 0; }
+.status { color: var(--ink2); font-size: 14px; margin: 10px 0; }
+footer { margin-top: 32px; color: var(--ink2); font-size: 13px; border-top: 1px solid var(--hairline); padding-top: 12px; }
+.timerow { display: flex; gap: 10px; direction: ltr; }
+.timerow label { flex: 1; direction: rtl; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <h1>الشيفتات والمرتب</h1>
+  <p class="intro">سجل دخول شيفتك بالبصمة من موبايلك، والتطبيق يتأكد إنك في مكان الشغل، ويحسبلك مرتب الفترة: الشيفتات، الساعات الإضافية، حافز التارجت، وبدل المواصلات والوجبة.</p>
+
+  <div class="install" id="installCard" hidden>
+    <b>ثبت التطبيق على موبايلك</b>
+    <button class="btn primary" id="installBtn" hidden>تثبيت التطبيق</button>
+    <div id="installSteps">
+      من متصفح كروم على الموبايل:
+      <ol>
+        <li>دوس على علامة النقط ⋮ فوق على شمال الشاشة.</li>
+        <li>اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+        <li>دوس «تثبيت». الأيقونة هتظهر على شاشتك زي أي تطبيق.</li>
+      </ol>
+    </div>
+    <button class="dismiss" id="installDismiss">مش دلوقتي</button>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="أقسام التطبيق"></nav>
+  <main id="view"></main>
+  <footer>بياناتك بتتحفظ على جهازك بس، ومفيش حاجة بتتبعت لحد.</footer>
+</div>
+
+<script>
+'use strict';
+
+// ---------- Data ----------
+const DEFAULT_SETTINGS = {
+  shiftRate: 100, shiftHours: 9, hourlyRate: 12,
+  targetType: 'shifts', targetValue: 26,
+  incentiveType: 'percent', incentiveValue: 10,
+  transportMode: 'perDay', transportAmount: 20,
+  mealMode: 'perDay', mealAmount: 30,
+  graceMinutes: 10, radiusMeters: 200,
+  workLat: null, workLon: null, cycleStartDay: 26,
+};
+const DEFAULT_SCHEDULE = {
+  shifts: [
+    { id: 'morning', name: 'صباحي', start: '09:00', end: '18:00' },
+    { id: 'evening', name: 'مسائي', start: '14:00', end: '23:00' },
+  ],
+  weekly: { 0: 'morning', 1: 'morning', 2: 'morning', 3: 'morning', 4: 'morning', 5: 'off', 6: 'morning' },
+};
+const DAY_NAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage full or blocked */ } },
+};
+const getSettings = () => Object.assign({}, DEFAULT_SETTINGS, LS.get('settings.v2', {}));
+const getSchedule = () => {
+  const s = LS.get('schedule.v1', {});
+  return {
+    shifts: Array.isArray(s.shifts) && s.shifts.length ? s.shifts : DEFAULT_SCHEDULE.shifts,
+    weekly: Object.assign({}, DEFAULT_SCHEDULE.weekly, s.weekly || {}),
+  };
+};
+
+// ---------- Helpers ----------
+const pad2 = n => String(n).padStart(2, '0');
+const dateKey = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const monthKey = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+const fmtMoney = n => `${(Math.round(n * 100) / 100).toLocaleString('ar-EG')} جنيه`;
+const fmtTime = iso => new Date(iso).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+const fmtHours = h => `${(Math.round(h * 10) / 10).toLocaleString('ar-EG')} ساعة`;
+const fmtDay = d => d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cycleDay = st => Math.min(28, Math.max(1, st.cycleStartDay || 26));
+
+function cycleFor(d, startDay) {
+  const y = d.getFullYear(), m = d.getMonth();
+  const start = d.getDate() >= startDay ? new Date(y, m, startDay) : new Date(y, m - 1, startDay);
+  const end = new Date(start.getFullYear(), start.getMonth() + 1, startDay - 1);
+  return { start, end };
+}
+const cycleLabel = (s, e) => `من ${fmtDay(s)} لـ ${fmtDay(e)}`;
+
+function haversineMeters(lat1, lon1, lat2, lon2) {
+  const R = 6371000, toRad = x => x * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+function getPosition(timeoutMs = 10000) {
+  return new Promise(resolve => {
+    if (!('geolocation' in navigator)) return resolve(null);
+    navigator.geolocation.getCurrentPosition(p => resolve(p), () => resolve(null), { timeout: timeoutMs, maximumAge: 60000 });
+  });
+}
+async function bioRegister() {
+  try {
+    if (!window.PublicKeyCredential || !navigator.credentials) return { ok: false };
+    const challenge = crypto.getRandomValues(new Uint8Array(32));
+    const userId = crypto.getRandomValues(new Uint8Array(16));
+    const cred = await navigator.credentials.create({
+      publicKey: {
+        challenge, rp: { name: 'شيفتاتي' },
+        user: { id: userId, name: 'me', displayName: 'أنا' },
+        pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+        authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+        timeout: 60000,
+      },
+    });
+    if (!cred) return { ok: false };
+    return { ok: true, cred: btoa(String.fromCharCode(...new Uint8Array(cred.rawId))) };
+  } catch (e) { return { ok: false }; }
+}
+async function bioCheck(credB64) {
+  try {
+    const challenge = crypto.getRandomValues(new Uint8Array(32));
+    const id = Uint8Array.from(atob(credB64), c => c.charCodeAt(0));
+    const assertion = await navigator.credentials.get({
+      publicKey: { challenge, allowCredentials: [{ type: 'public-key', id }], userVerification: 'required', timeout: 60000 },
+    });
+    return !!assertion;
+  } catch (e) { return false; }
+}
+function shiftMinutes(shift) {
+  const [sh, sm] = shift.start.split(':').map(Number);
+  const [eh, em] = shift.end.split(':').map(Number);
+  let end = eh * 60 + em; const start = sh * 60 + sm;
+  if (end <= start) end += 24 * 60;
+  return end - start;
+}
+const workedHours = rec => rec.checkOut ? (new Date(rec.checkOut) - new Date(rec.checkIn)) / 3600000 : 0;
+function locText(rec) {
+  if (rec.loc === 'ok') return 'في مكان الشغل';
+  if (rec.loc === 'far') return `بعيد عن الشغل${rec.distance != null ? ` بحوالي ${rec.distance.toLocaleString('ar-EG')} متر` : ''}`;
+  return 'المكان غير متأكد';
+}
+
+// ---------- Rendering ----------
+const view = document.getElementById('view');
+const tabsEl = document.getElementById('tabs');
+const TABS = [
+  { id: 'today', label: 'النهارده' },
+  { id: 'shifts', label: 'الشيفتات' },
+  { id: 'pay', label: 'المرتب' },
+  { id: 'settings', label: 'الإعدادات' },
+];
+let currentTab = 'today';
+let payOffset = 0;
+let todayMsg = '';
+let todayBusy = false;
+let bioFailed = false;
+
+function factRow(label, value, known) {
+  return `<tr><td>${label}</td><td class="${known ? 'known' : ''}">${value}</td></tr>`;
+}
+function rowHTML(name, detail, value, known) {
+  return `<div class="row"><div><div class="nm">${name}</div>${detail ? `<div class="dt">${detail}</div>` : ''}</div><div class="vl ${known ? 'known' : ''}">${value}</div></div>`;
+}
+
+function renderTabs() {
+  tabsEl.innerHTML = TABS.map(t =>
+    `<button type="button" data-tab="${t.id}" aria-current="${currentTab === t.id ? 'true' : 'false'}">${t.label}</button>`).join('');
+}
+tabsEl.addEventListener('click', e => {
+  const b = e.target.closest('button[data-tab]');
+  if (!b) return;
+  currentTab = b.dataset.tab;
+  todayMsg = '';
+  render();
+});
+
+// ---------- Today ----------
+function renderToday(st, sc) {
+  const now = new Date();
+  const todayStr = dateKey(now);
+  const att = LS.get(`att.v1.${monthKey(now)}`, []);
+  const shiftId = sc.weekly[now.getDay()] ?? 'off';
+  const shift = sc.shifts.find(s => s.id === shiftId) || null;
+  const rec = att.find(a => a.date === todayStr) || null;
+
+  let h = `<h2><span class="sub">النهارده</span>${now.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' })}</h2>`;
+  h += '<table class="facts">' + (shift
+    ? factRow('الشيفت', `${esc(shift.name)}، من ${shift.start} لـ ${shift.end}`)
+      + factRow('الحالة', rec ? (rec.checkOut ? 'سجلت دخول وخروج' : 'مسجل دخول، لسه في الشيفت') : 'لسه ما سجلتش')
+    : factRow('الشيفت', 'إجازة النهارده حسب الجدول')) + '</table>';
+
+  if (st.workLat == null) {
+    h += `<div class="card warn"><b>مكان الشغل مش متظبط</b><br>عشان حد ما يسجلش من البيت، التطبيق بيتأكد إنك جوّه نطاق مكان الشغل وقت البصمة. ظبط مكان الشغل من تبويب الإعدادات وإنت واقف في الشغل.</div>`;
+  }
+
+  if (rec) {
+    h += '<h2>تسجيل النهارده</h2><div class="rows">';
+    h += rowHTML('الدخول', '', fmtTime(rec.checkIn), true);
+    h += rec.checkOut ? rowHTML('الخروج', '', fmtTime(rec.checkOut), true) : rowHTML('الخروج', '', 'لسه ما سجلتش', false);
+    if (rec.checkOut) h += rowHTML('ساعات الشغل', '', fmtHours(workedHours(rec)), true);
+    h += rowHTML('التأخير', '', rec.lateMin > 0 ? `${rec.lateMin.toLocaleString('ar-EG')} دقيقة` : 'في المعاد', rec.lateMin === 0);
+    h += rowHTML('التحقق', '', rec.bio === 'fingerprint' ? 'بصمة الموبايل' : 'يدوي بدون بصمة', rec.bio === 'fingerprint');
+    h += rowHTML('الموقع', '', locText(rec), rec.loc === 'ok');
+    h += '</div>';
+    if (rec.loc === 'far') {
+      h += `<div class="card danger"><b>التسجيل حصل بعيد عن مكان الشغل</b><br>التسجيل اتعمل بس الموقع كان خارج النطاق المسموح. لو ده غلط، راجع مكان الشغل والنطاق في الإعدادات.</div>`;
+    }
+  }
+
+  if (!rec && shift) {
+    h += `<button class="btn primary" id="btnCheckin" ${todayBusy ? 'disabled' : ''}>${todayBusy ? 'جاري التسجيل…' : 'سجل دخول بالبصمة'}</button>`;
+    if (bioFailed || !window.PublicKeyCredential) {
+      h += `<button class="btn secondary" id="btnCheckinManual" ${todayBusy ? 'disabled' : ''}>تسجيل يدوي بدون بصمة</button>`;
+    }
+  }
+  if (rec && !rec.checkOut) {
+    h += `<button class="btn primary" id="btnCheckout">سجل الخروج</button>`;
+  }
+  if (todayMsg) h += `<p class="status">${esc(todayMsg)}</p>`;
+  return h;
+}
+
+async function doCheckIn(withBio) {
+  const st = getSettings(), sc = getSchedule();
+  const now = new Date();
+  const todayStr = dateKey(now);
+  const shiftId = sc.weekly[now.getDay()] ?? 'off';
+  const shift = sc.shifts.find(s => s.id === shiftId);
+  if (!shift || todayBusy) return;
+  todayBusy = true; bioFailed = false; render();
+  try {
+    let loc = 'unknown', distance = null;
+    if (st.workLat != null && st.workLon != null) {
+      todayMsg = 'بنحدد مكانك…'; render();
+      const pos = await getPosition();
+      if (pos) {
+        distance = Math.round(haversineMeters(pos.coords.latitude, pos.coords.longitude, st.workLat, st.workLon));
+        loc = distance <= st.radiusMeters ? 'ok' : 'far';
+      }
+    }
+    let bioKind = 'manual';
+    if (withBio) {
+      todayMsg = 'أكد بالبصمة…'; render();
+      let ok = false;
+      const cred = LS.get('bio.v1', '');
+      if (cred) {
+        ok = await bioCheck(cred);
+      } else {
+        const r = await bioRegister();
+        if (r.ok && r.cred) { LS.set('bio.v1', r.cred); ok = true; }
+      }
+      if (!ok) {
+        bioFailed = true;
+        todayMsg = 'البصمة مش متاحة على الصفحة دي. تقدر تسجل يدويًا من الزرار اللي تحت، وهيتسجل إن التحقق كان يدوي.';
+        return;
+      }
+      bioKind = 'fingerprint';
+    }
+    const ci = new Date();
+    const [sh, sm] = shift.start.split(':').map(Number);
+    let late = (ci.getHours() * 60 + ci.getMinutes()) - (sh * 60 + sm) - st.graceMinutes;
+    if (late < -12 * 60) late = 0;
+    const rec = {
+      date: todayStr, shiftId: shift.id, checkIn: ci.toISOString(), checkOut: null,
+      bio: bioKind, loc, distance, lateMin: Math.max(0, late),
+    };
+    const mk = monthKey(ci);
+    const att = LS.get(`att.v1.${mk}`, []).filter(a => a.date !== todayStr);
+    att.push(rec);
+    LS.set(`att.v1.${mk}`, att);
+    todayMsg = '';
+  } finally {
+    todayBusy = false;
+    render();
+  }
+}
+
+function doCheckOut() {
+  const now = new Date();
+  const todayStr = dateKey(now);
+  const mk = monthKey(now);
+  const att = LS.get(`att.v1.${mk}`, []).map(a => a.date === todayStr ? Object.assign({}, a, { checkOut: new Date().toISOString() }) : a);
+  LS.set(`att.v1.${mk}`, att);
+  render();
+}
+
+// ---------- Shifts ----------
+function renderShifts(st, sc) {
+  let h = '<h2>أنواع الشيفتات</h2><div class="rows">';
+  for (const s of sc.shifts) {
+    h += rowHTML(esc(s.name), `من ${s.start} لـ ${s.end}، حوالي ${(shiftMinutes(s) / 60).toLocaleString('ar-EG')} ساعات`, '', false);
+  }
+  h += `</div>
+  <label class="field"><span>اسم الشيفت الجديد</span><input type="text" id="newShiftName" placeholder="مثلا: نوبتجية"></label>
+  <div class="timerow">
+    <label class="field"><span>من</span><input type="time" id="newShiftStart" value="09:00"></label>
+    <label class="field"><span>لـ</span><input type="time" id="newShiftEnd" value="18:00"></label>
+  </div>
+  <button class="btn secondary" id="btnAddShift">ضيف الشيفت</button>`;
+  if (sc.shifts.length > 1) {
+    h += '<div class="btnrow">' + sc.shifts.map(s => `<button class="btn ghost" data-delshift="${s.id}">امسح ${esc(s.name)}</button>`).join('') + '</div>';
+  }
+  h += '<h2>جدول الأسبوع</h2>';
+  const opts = [...sc.shifts.map(s => ({ v: s.id, l: s.name })), { v: 'off', l: 'إجازة' }];
+  DAY_NAMES.forEach((name, day) => {
+    const cur = sc.weekly[day] ?? 'off';
+    h += `<div class="choicelabel">${name}</div><div class="choices" data-day="${day}">` +
+      opts.map(o => `<button type="button" data-val="${o.v}" class="${cur === o.v ? 'on' : ''}">${esc(o.l)}</button>`).join('') + '</div>';
+  });
+  h += '<p class="caption">ده الجدول المتكرر كل أسبوع. التسجيل اليومي بيحصل من تبويب النهارده.</p>';
+  return h;
+}
+
+// ---------- Payroll ----------
+function collectPeriodAttendance(start, end) {
+  const startKey = dateKey(start), endKey = dateKey(end);
+  const byDate = new Map();
+  const months = new Set([monthKey(start), monthKey(end)]);
+  for (const mk of months) {
+    for (const a of LS.get(`att.v1.${mk}`, [])) {
+      if (a.date >= startKey && a.date <= endKey) byDate.set(a.date, a);
+    }
+  }
+  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+function renderPay(st, sc) {
+  const sd = cycleDay(st);
+  const cur = cycleFor(new Date(), sd);
+  const start = new Date(cur.start.getFullYear(), cur.start.getMonth() + payOffset, sd);
+  const end = new Date(start.getFullYear(), start.getMonth() + 1, sd - 1);
+  const att = collectPeriodAttendance(start, end);
+  const extra = LS.get(`pay.v2.${dateKey(start)}`, { achieved: 0 });
+
+  let scheduled = 0;
+  for (let t = start.getTime(); t <= end.getTime(); t += 86400000) {
+    if ((sc.weekly[new Date(t).getDay()] ?? 'off') !== 'off') scheduled++;
+  }
+  const attended = att.length;
+  const totalHours = att.reduce((s, a) => s + workedHours(a), 0);
+  const extraHours = Math.max(0, totalHours - attended * st.shiftHours);
+  const shiftPay = attended * st.shiftRate;
+  const overtimePay = extraHours * st.hourlyRate;
+  const targetMet = st.targetType === 'shifts' ? attended >= st.targetValue : extra.achieved >= st.targetValue;
+  const incentive = targetMet ? (st.incentiveType === 'percent' ? shiftPay * st.incentiveValue / 100 : st.incentiveValue) : 0;
+  const transport = st.transportMode === 'monthly' ? st.transportAmount : attended * st.transportAmount;
+  const meal = st.mealMode === 'monthly' ? st.mealAmount : attended * st.mealAmount;
+  const total = shiftPay + overtimePay + incentive + transport + meal;
+  const targetGap = st.targetType === 'shifts' ? Math.max(0, st.targetValue - attended) : Math.max(0, st.targetValue - extra.achieved);
+
+  let h = `<div class="monthnav">
+    <button type="button" id="btnPrevPeriod">الفترة اللي فاتت</button>
+    <span class="period">${cycleLabel(start, end)}</span>
+    <button type="button" id="btnNextPeriod" ${payOffset >= 0 ? 'disabled' : ''}>الفترة الجاية</button>
+  </div>`;
+
+  h += '<h2>الحضور</h2><table class="facts">'
+    + factRow('شيفتات الفترة في الجدول', scheduled.toLocaleString('ar-EG'))
+    + factRow('اللي حضرته', attended.toLocaleString('ar-EG'))
+    + factRow('إجمالي الساعات', fmtHours(totalHours))
+    + factRow(`ساعات إضافية فوق الـ${st.shiftHours.toLocaleString('ar-EG')}`, fmtHours(extraHours))
+    + '</table>';
+
+  if (st.targetType === 'sales') {
+    h += `<h2>مبيعات الفترة</h2>
+    <label class="field"><span>المحقق من التارجت (${fmtMoney(st.targetValue)})</span>
+    <input type="number" inputmode="decimal" id="achievedInput" value="${extra.achieved}"></label>`;
+  }
+
+  h += '<h2>حساب المرتب</h2><div class="rows">';
+  h += rowHTML(`الشيفتات (${attended.toLocaleString('ar-EG')})`, `بسعر ${fmtMoney(st.shiftRate)} للشيفت`, fmtMoney(shiftPay), true);
+  h += rowHTML(`الساعات الإضافية (${(Math.round(extraHours * 10) / 10).toLocaleString('ar-EG')})`, `بسعر ${fmtMoney(st.hourlyRate)} للساعة`, fmtMoney(overtimePay), overtimePay > 0);
+  h += rowHTML(st.targetType === 'shifts' ? 'حافز التارجت، عدد الشيفتات' : 'حافز التارجت، المبيعات',
+    targetMet ? 'التارجت اتحقق' : `لسه، فاضل ${targetGap.toLocaleString('ar-EG')}`,
+    targetMet ? fmtMoney(incentive) : fmtMoney(0), targetMet && incentive > 0);
+  h += rowHTML('بدل المواصلات',
+    st.transportMode === 'perDay' ? `${attended.toLocaleString('ar-EG')} شيفت، بسعر ${fmtMoney(st.transportAmount)} للشيفت` : 'مبلغ شهري ثابت',
+    fmtMoney(transport), true);
+  h += rowHTML('بدل الوجبة',
+    st.mealMode === 'perDay' ? `${attended.toLocaleString('ar-EG')} شيفت، بسعر ${fmtMoney(st.mealAmount)} للشيفت` : 'مبلغ شهري ثابت',
+    fmtMoney(meal), true);
+  h += rowHTML('الإجمالي', '', fmtMoney(total), true);
+  h += '</div>';
+
+  if (att.length) {
+    h += '<h2>أيام الحضور</h2><div class="rows">';
+    for (const a of att) {
+      const d = new Date(a.date + 'T12:00:00');
+      h += rowHTML(`${DAY_NAMES[d.getDay()]} ${d.getDate().toLocaleString('ar-EG')}`,
+        `دخول ${fmtTime(a.checkIn)}${a.checkOut ? `، خروج ${fmtTime(a.checkOut)}` : ''}${a.lateMin > 0 ? `، تأخير ${a.lateMin.toLocaleString('ar-EG')} د` : ''}`,
+        a.checkOut ? fmtHours(workedHours(a)) : 'مفتوح', false);
+    }
+    h += '</div>';
+  }
+  return h;
+}
+
+// ---------- Settings ----------
+function choiceGroup(label, opts, cur, name) {
+  return `<div class="choicelabel">${label}</div><div class="choices" data-choice="${name}">` +
+    opts.map(o => `<button type="button" data-val="${o.v}" class="${cur === o.v ? 'on' : ''}">${o.l}</button>`).join('') + '</div>';
+}
+function numField(label, id, value) {
+  return `<label class="field"><span>${label}</span><input type="number" inputmode="decimal" id="${id}" value="${value}"></label>`;
+}
+
+function renderSettings(st, sc) {
+  const sd = cycleDay(st);
+  const cycleCaption = sd === 1
+    ? 'فترة المرتب هي الشهر الميلادي العادي، من أول يوم لآخر يوم.'
+    : `فترة المرتب بتبدأ يوم ${sd.toLocaleString('ar-EG')} من كل شهر وتخلص يوم ${(sd - 1).toLocaleString('ar-EG')} من الشهر اللي بعده.`;
+  let h = '<h2>حساب المرتب</h2>';
+  h += numField('قيمة الشيفت الواحد بالجنيه', 'setShiftRate', st.shiftRate);
+  h += numField('عدد ساعات الشيفت الكامل', 'setShiftHours', st.shiftHours);
+  h += numField('سعر الساعة الإضافية بالجنيه', 'setHourlyRate', st.hourlyRate);
+  h += numField('اليوم اللي بتبدأ فيه فترة المرتب، مثلا ٢٦', 'setCycleDay', sd);
+  h += `<p class="caption">${cycleCaption}</p>`;
+
+  h += '<h2>التارجت والحافز</h2>';
+  h += choiceGroup('نوع التارجت', [{ v: 'shifts', l: 'عدد شيفتات' }, { v: 'sales', l: 'مبيعات' }], st.targetType, 'targetType');
+  h += numField(st.targetType === 'shifts' ? 'التارجت، عدد الشيفتات في الفترة' : 'التارجت، مبيعات الفترة بالجنيه', 'setTargetValue', st.targetValue);
+  h += choiceGroup('نوع الحافز', [{ v: 'percent', l: 'نسبة من الشيفتات' }, { v: 'fixed', l: 'مبلغ ثابت' }], st.incentiveType, 'incentiveType');
+  h += numField(st.incentiveType === 'percent' ? 'النسبة المئوية من إجمالي الشيفتات' : 'مبلغ الحافز بالجنيه', 'setIncentiveValue', st.incentiveValue);
+
+  h += '<h2>البدلات</h2>';
+  h += choiceGroup('بدل المواصلات', [{ v: 'perDay', l: 'عن كل شيفت' }, { v: 'monthly', l: 'شهري ثابت' }], st.transportMode, 'transportMode');
+  h += numField('قيمة بدل المواصلات', 'setTransportAmount', st.transportAmount);
+  h += choiceGroup('بدل الوجبة', [{ v: 'perDay', l: 'عن كل شيفت' }, { v: 'monthly', l: 'شهري ثابت' }], st.mealMode, 'mealMode');
+  h += numField('قيمة بدل الوجبة', 'setMealAmount', st.mealAmount);
+
+  h += '<h2>البصمة والموقع</h2>';
+  h += numField('سماحية التأخير بالدقايق', 'setGrace', st.graceMinutes);
+  h += numField('نطاق مكان الشغل بالمتر', 'setRadius', st.radiusMeters);
+  h += '<table class="facts">'
+    + factRow('مكان الشغل', st.workLat != null ? 'محفوظ' : 'مش متظبط', st.workLat != null)
+    + factRow('البصمة', LS.get('bio.v1', '') ? 'متفعلة على الجهاز ده' : 'مش متفعلة', !!LS.get('bio.v1', ''))
+    + '</table>';
+  h += `<button class="btn secondary" id="btnSetLocation">احفظ مكاني الحالي كمكان الشغل</button>`;
+  if (LS.get('bio.v1', '')) h += `<button class="btn ghost" id="btnResetBio">إعادة ضبط البصمة</button>`;
+  h += '<p class="status" id="locMsg"></p>';
+  h += '<p class="caption">قف جنب باب الشغل وانت بتدوس على زرار حفظ المكان عشان يتسجل صح.</p>';
+  return h;
+}
+
+// ---------- Main render + events ----------
+function render() {
+  renderTabs();
+  const st = getSettings(), sc = getSchedule();
+  if (currentTab === 'today') view.innerHTML = renderToday(st, sc);
+  else if (currentTab === 'shifts') view.innerHTML = renderShifts(st, sc);
+  else if (currentTab === 'pay') view.innerHTML = renderPay(st, sc);
+  else view.innerHTML = renderSettings(st, sc);
+}
+
+function saveSetting(patch) {
+  LS.set('settings.v2', Object.assign(getSettings(), patch));
+}
+
+view.addEventListener('click', async e => {
+  const st = getSettings(), sc = getSchedule();
+  const t = e.target;
+
+  if (t.id === 'btnCheckin') { void doCheckIn(true); return; }
+  if (t.id === 'btnCheckinManual') { void doCheckIn(false); return; }
+  if (t.id === 'btnCheckout') { doCheckOut(); return; }
+  if (t.id === 'btnPrevPeriod') { payOffset--; render(); return; }
+  if (t.id === 'btnNextPeriod') { payOffset++; render(); return; }
+
+  if (t.id === 'btnAddShift') {
+    const name = document.getElementById('newShiftName').value.trim();
+    const start = document.getElementById('newShiftStart').value;
+    const end = document.getElementById('newShiftEnd').value;
+    if (!name || !start || !end) return;
+    sc.shifts.push({ id: 'sh' + Date.now().toString(36), name, start, end });
+    LS.set('schedule.v1', sc);
+    render();
+    return;
+  }
+  const delShift = t.closest('[data-delshift]');
+  if (delShift) {
+    const id = delShift.dataset.delshift;
+    const weekly = {};
+    for (const d of Object.keys(sc.weekly)) weekly[d] = sc.weekly[d] === id ? 'off' : sc.weekly[d];
+    LS.set('schedule.v1', { shifts: sc.shifts.filter(s => s.id !== id), weekly });
+    render();
+    return;
+  }
+  const dayChoice = t.closest('.choices[data-day]');
+  if (dayChoice && t.dataset.val) {
+    sc.weekly[Number(dayChoice.dataset.day)] = t.dataset.val;
+    LS.set('schedule.v1', sc);
+    render();
+    return;
+  }
+  const settingChoice = t.closest('.choices[data-choice]');
+  if (settingChoice && t.dataset.val) {
+    saveSetting({ [settingChoice.dataset.choice]: t.dataset.val });
+    render();
+    return;
+  }
+  if (t.id === 'btnSetLocation') {
+    const msg = document.getElementById('locMsg');
+    msg.textContent = 'بنحدد مكانك…';
+    const pos = await getPosition();
+    if (pos) {
+      saveSetting({ workLat: pos.coords.latitude, workLon: pos.coords.longitude });
+      render();
+      document.getElementById('locMsg').textContent = 'اتحفظ مكان الشغل. أي بصمة بره النطاق هتتعلم.';
+    } else {
+      msg.textContent = 'المتصفح رفض يدي الموقع. اسمح بالموقع للصفحة من إعدادات كروم وجرب تاني.';
+    }
+    return;
+  }
+  if (t.id === 'btnResetBio') { LS.set('bio.v1', ''); render(); return; }
+});
+
+view.addEventListener('change', e => {
+  const id = e.target.id;
+  const num = () => Number(e.target.value) || 0;
+  const map = {
+    setShiftRate: () => saveSetting({ shiftRate: num() }),
+    setShiftHours: () => saveSetting({ shiftHours: Math.max(1, num()) }),
+    setHourlyRate: () => saveSetting({ hourlyRate: num() }),
+    setCycleDay: () => saveSetting({ cycleStartDay: Math.min(28, Math.max(1, num() || 26)) }),
+    setTargetValue: () => saveSetting({ targetValue: num() }),
+    setIncentiveValue: () => saveSetting({ incentiveValue: num() }),
+    setTransportAmount: () => saveSetting({ transportAmount: num() }),
+    setMealAmount: () => saveSetting({ mealAmount: num() }),
+    setGrace: () => saveSetting({ graceMinutes: num() }),
+    setRadius: () => saveSetting({ radiusMeters: num() }),
+    achievedInput: () => {
+      const st = getSettings();
+      const sd = cycleDay(st);
+      const cur = cycleFor(new Date(), sd);
+      const start = new Date(cur.start.getFullYear(), cur.start.getMonth() + payOffset, sd);
+      LS.set(`pay.v2.${dateKey(start)}`, { achieved: num() });
+    },
+  };
+  if (map[id]) { map[id](); render(); }
+});
+
+// ---------- Install prompt ----------
+let deferredInstall = null;
+const installCard = document.getElementById('installCard');
+const installBtn = document.getElementById('installBtn');
+if (!LS.get('installDismissed.v1', false)) {
+  installCard.hidden = false;
+}
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstall = e;
+  installCard.hidden = false;
+  installBtn.hidden = false;
+  document.getElementById('installSteps').hidden = true;
+});
+installBtn.addEventListener('click', async () => {
+  if (!deferredInstall) return;
+  deferredInstall.prompt();
+  await deferredInstall.userChoice;
+  deferredInstall = null;
+  installCard.hidden = true;
+});
+document.getElementById('installDismiss').addEventListener('click', () => {
+  LS.set('installDismissed.v1', true);
+  installCard.hidden = true;
+});
+window.addEventListener('appinstalled', () => { installCard.hidden = true; });
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+render();
+</script>
+</body>
+</html>
