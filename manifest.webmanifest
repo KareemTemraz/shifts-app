@@ -1,6 +1,6 @@
 {
-  "name": "الشيفتات والمرتب",
-  "short_name": "شيفتاتي",
+  "name": "Karim Temraz",
+  "short_name": "Karim Temraz",
   "description": "سجل شيفتاتك بالبصمة واحسب مرتبك بالحوافز والبدلات",
   "lang": "ar",
   "dir": "rtl",
@@ -11,9 +11,27 @@
   "background_color": "#16111f",
   "theme_color": "#16111f",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
