@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4efec">
+<meta name="theme-color" content="#16111f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,27 +13,28 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 :root {
-  --ink: #251f21; --ink2: #585254; --ink4: #c0bebf;
-  --hairline: #eae9ea; --teal: #73a89a; --red: #ed313e;
-  --page: #ffffff; --sand: #f4efec;
+  --ink: #f3eef7; --ink2: #b3a8c0; --ink4: #6e6380;
+  --hairline: #382f47; --teal: #2dd4bf; --red: #fb5d6e;
+  --violet: #a78bfa; --amber: #fbbf24; --blue: #38bdf8; --green: #4ade80;
+  --page: #16111f; --sand: #211a2e; --card2: #2a2138;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
 body {
-  background: var(--sand);
+  background: #100c18;
   color: var(--ink);
   font-family: "Segoe UI", "Noto Kufi Arabic", "Cairo", system-ui, sans-serif;
   font-size: 15px; line-height: 1.7;
   -webkit-text-size-adjust: 100%;
 }
 .shell { max-width: 640px; margin: 0 auto; background: var(--page); min-height: 100vh; padding: 20px 20px 48px; }
-h1 { font-size: 26px; font-weight: 700; margin: 8px 0 6px; }
+h1 { font-size: 26px; font-weight: 700; margin: 8px 0 6px; background: linear-gradient(90deg, var(--teal), var(--blue), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; margin-inline-start: auto; }
 .intro { color: var(--ink2); margin: 0 0 14px; font-size: 14px; }
 
 .install {
-  background: var(--sand); border-radius: 12px; padding: 12px 14px; margin: 0 0 14px;
-  font-size: 14px; color: var(--ink);
+  background: var(--card2); border-radius: 12px; padding: 12px 14px; margin: 0 0 14px;
+  font-size: 14px; color: var(--ink); border-inline-start: 4px solid var(--teal);
 }
 .install b { display: block; margin-bottom: 4px; }
 .install ol { margin: 6px 0 0; padding-inline-start: 20px; color: var(--ink2); }
@@ -44,35 +45,38 @@ nav.tabs button {
   appearance: none; border: 0; background: none; font: inherit; color: var(--ink2);
   padding: 10px 14px; min-height: 44px; cursor: pointer;
 }
-nav.tabs button[aria-current="true"] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--teal); }
+nav.tabs button[aria-current="true"] { color: var(--teal); font-weight: 700; box-shadow: inset 0 -2px 0 var(--teal); }
 @media (max-width: 400px) { nav.tabs button { padding: 10px 9px; font-size: 14px; } }
 
 h2 { font-size: 19px; margin: 22px 0 8px; }
 h2 .sub { display: block; font-size: 12px; font-weight: 400; color: var(--ink2); }
-.card { background: var(--sand); border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 14px; }
-.card.warn b { color: var(--ink); }
-.card.danger { background: #fdeeef; }
+.card { background: var(--card2); border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 14px; }
+.card.warn { border-inline-start: 4px solid var(--amber); }
+.card.warn b { color: var(--amber); }
+.card.danger { background: #331a22; border-inline-start: 4px solid var(--red); }
 .card.danger b { color: var(--red); }
+
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 8px; vertical-align: middle; }
 
 table.facts { width: 100%; border-collapse: collapse; margin: 4px 0; }
 table.facts td { padding: 8px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
 table.facts td:first-child { color: var(--ink2); }
 table.facts td:last-child { text-align: end; font-weight: 600; }
-table.facts td:last-child.known { color: var(--teal); }
+table.facts td:last-child.known { color: var(--green); }
 
 .rows { margin: 4px 0; }
 .row { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
 .row .nm { font-weight: 600; }
 .row .dt { color: var(--ink2); font-size: 13px; font-weight: 400; }
 .row .vl { font-weight: 700; white-space: nowrap; }
-.row .vl.known { color: var(--teal); }
+.row .vl.known { color: var(--green); }
 
 button.btn {
   display: block; width: 100%; border: 0; border-radius: 10px; font: inherit; font-weight: 700;
   padding: 13px 16px; margin: 8px 0; cursor: pointer; min-height: 48px;
 }
-button.btn.primary { background: var(--ink); color: #fff; }
-button.btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--hairline); }
+button.btn.primary { background: linear-gradient(90deg, #7c3aed, #2563eb); color: #fff; box-shadow: 0 4px 18px rgba(124, 58, 237, 0.35); }
+button.btn.secondary { background: var(--card2); color: var(--ink); border: 1px solid var(--hairline); }
 button.btn.ghost { background: none; color: var(--ink2); text-decoration: underline; min-height: 40px; padding: 8px; width: auto; }
 button.btn:disabled { opacity: 0.5; }
 .btnrow { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -82,19 +86,20 @@ label.field { display: block; margin: 12px 0; }
 label.field span { display: block; color: var(--ink2); font-size: 13px; margin-bottom: 4px; }
 input[type=text], input[type=number], input[type=time] {
   width: 100%; border: 1px solid var(--hairline); border-radius: 8px; font: inherit;
-  padding: 10px 12px; background: #fff; color: var(--ink);
+  padding: 10px 12px; background: var(--card2); color: var(--ink);
+  color-scheme: dark;
 }
 input[type=time] { direction: ltr; text-align: left; }
 .choices { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 12px; }
 .choices button {
-  border: 1px solid var(--hairline); background: #fff; border-radius: 8px; font: inherit;
+  border: 1px solid var(--hairline); background: var(--card2); border-radius: 8px; font: inherit;
   padding: 9px 14px; min-height: 44px; cursor: pointer; color: var(--ink);
 }
-.choices button.on { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 700; }
+.choices button.on { background: var(--teal); border-color: var(--teal); color: #06231f; font-weight: 700; }
 .choicelabel { color: var(--ink2); font-size: 13px; margin: 8px 0 2px; }
 
 .monthnav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0 2px; }
-.monthnav button { border: 1px solid var(--hairline); background: #fff; border-radius: 8px; font: inherit; padding: 9px 12px; min-height: 44px; cursor: pointer; color: var(--ink); }
+.monthnav button { border: 1px solid var(--hairline); background: var(--card2); border-radius: 8px; font: inherit; padding: 9px 12px; min-height: 44px; cursor: pointer; color: var(--ink); }
 .monthnav button:disabled { color: var(--ink4); }
 .monthnav .period { font-weight: 700; text-align: center; font-size: 15px; }
 
@@ -139,13 +144,14 @@ const DEFAULT_SETTINGS = {
   incentiveType: 'percent', incentiveValue: 10,
   transportMode: 'perDay', transportAmount: 20,
   mealMode: 'perDay', mealAmount: 30,
-  graceMinutes: 10, radiusMeters: 200,
+  radiusMeters: 200,
   workLat: null, workLon: null, cycleStartDay: 26,
 };
 const DEFAULT_SCHEDULE = {
   shifts: [
-    { id: 'morning', name: 'صباحي', start: '09:00', end: '18:00' },
-    { id: 'evening', name: 'مسائي', start: '14:00', end: '23:00' },
+    { id: 'morning', name: 'صباحي', start: '08:00', end: '17:00' },
+    { id: 'middle', name: 'وسط', start: '15:00', end: '00:00' },
+    { id: 'night', name: 'ليلي', start: '23:00', end: '08:00' },
   ],
   weekly: { 0: 'morning', 1: 'morning', 2: 'morning', 3: 'morning', 4: 'morning', 5: 'off', 6: 'morning' },
 };
@@ -231,6 +237,33 @@ function shiftMinutes(shift) {
   return end - start;
 }
 const workedHours = rec => rec.checkOut ? (new Date(rec.checkOut) - new Date(rec.checkIn)) / 3600000 : 0;
+
+const SHIFT_COLORS = { morning: 'var(--amber)', middle: 'var(--blue)', night: 'var(--violet)' };
+const shiftColor = id => SHIFT_COLORS[id] || 'var(--teal)';
+const toMin = t => { const [a, b] = t.split(':').map(Number); return a * 60 + b; };
+const isOvernight = s => toMin(s.end) > 0 && toMin(s.end) <= toMin(s.start);
+
+function findOpenRecord() {
+  const now = new Date();
+  const mkNow = monthKey(now);
+  for (const a of LS.get(`att.v1.${mkNow}`, [])) if (!a.checkOut) return { mk: mkNow, rec: a };
+  const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const mkPrev = monthKey(prev);
+  for (const a of LS.get(`att.v1.${mkPrev}`, [])) if (!a.checkOut) return { mk: mkPrev, rec: a };
+  return null;
+}
+
+// الشيفت الليلي بيعدّي نص الليل: بعد الساعة 12 بالليل لسه في شيفت إمبارح
+function activeShift(sc, now) {
+  const y = new Date(now); y.setDate(y.getDate() - 1);
+  const yShift = sc.shifts.find(s => s.id === (sc.weekly[y.getDay()] ?? 'off')) || null;
+  if (yShift && isOvernight(yShift)) {
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    if (nowMin < toMin(yShift.end)) return { shift: yShift, dateStr: dateKey(y) };
+  }
+  const tShift = sc.shifts.find(s => s.id === (sc.weekly[now.getDay()] ?? 'off')) || null;
+  return { shift: tShift, dateStr: dateKey(now) };
+}
 function locText(rec) {
   if (rec.loc === 'ok') return 'في مكان الشغل';
   if (rec.loc === 'far') return `بعيد عن الشغل${rec.distance != null ? ` بحوالي ${rec.distance.toLocaleString('ar-EG')} متر` : ''}`;
@@ -275,14 +308,14 @@ tabsEl.addEventListener('click', e => {
 function renderToday(st, sc) {
   const now = new Date();
   const todayStr = dateKey(now);
-  const att = LS.get(`att.v1.${monthKey(now)}`, []);
-  const shiftId = sc.weekly[now.getDay()] ?? 'off';
-  const shift = sc.shifts.find(s => s.id === shiftId) || null;
-  const rec = att.find(a => a.date === todayStr) || null;
+  const open = findOpenRecord();
+  const info = activeShift(sc, now);
+  const shift = info.shift;
+  const rec = open ? open.rec : null;
 
   let h = `<h2><span class="sub">النهارده</span>${now.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' })}</h2>`;
   h += '<table class="facts">' + (shift
-    ? factRow('الشيفت', `${esc(shift.name)}، من ${shift.start} لـ ${shift.end}`)
+    ? factRow('الشيفت', `<span class="dot" style="background:${shiftColor(shift.id)}"></span>${esc(shift.name)}، من ${shift.start} لـ ${shift.end}`)
       + factRow('الحالة', rec ? (rec.checkOut ? 'سجلت دخول وخروج' : 'مسجل دخول، لسه في الشيفت') : 'لسه ما سجلتش')
     : factRow('الشيفت', 'إجازة النهارده حسب الجدول')) + '</table>';
 
@@ -295,7 +328,7 @@ function renderToday(st, sc) {
     h += rowHTML('الدخول', '', fmtTime(rec.checkIn), true);
     h += rec.checkOut ? rowHTML('الخروج', '', fmtTime(rec.checkOut), true) : rowHTML('الخروج', '', 'لسه ما سجلتش', false);
     if (rec.checkOut) h += rowHTML('ساعات الشغل', '', fmtHours(workedHours(rec)), true);
-    h += rowHTML('التأخير', '', rec.lateMin > 0 ? `${rec.lateMin.toLocaleString('ar-EG')} دقيقة` : 'في المعاد', rec.lateMin === 0);
+    if (rec.date !== todayStr) h += rowHTML('اليوم', '', 'الشيفت بدأ إمبارح', true);
     h += rowHTML('التحقق', '', rec.bio === 'fingerprint' ? 'بصمة الموبايل' : 'يدوي بدون بصمة', rec.bio === 'fingerprint');
     h += rowHTML('الموقع', '', locText(rec), rec.loc === 'ok');
     h += '</div>';
@@ -320,10 +353,9 @@ function renderToday(st, sc) {
 async function doCheckIn(withBio) {
   const st = getSettings(), sc = getSchedule();
   const now = new Date();
-  const todayStr = dateKey(now);
-  const shiftId = sc.weekly[now.getDay()] ?? 'off';
-  const shift = sc.shifts.find(s => s.id === shiftId);
-  if (!shift || todayBusy) return;
+  const info = activeShift(sc, now);
+  const shift = info.shift;
+  if (!shift || todayBusy || findOpenRecord()) return;
   todayBusy = true; bioFailed = false; render();
   try {
     let loc = 'unknown', distance = null;
@@ -354,15 +386,12 @@ async function doCheckIn(withBio) {
       bioKind = 'fingerprint';
     }
     const ci = new Date();
-    const [sh, sm] = shift.start.split(':').map(Number);
-    let late = (ci.getHours() * 60 + ci.getMinutes()) - (sh * 60 + sm) - st.graceMinutes;
-    if (late < -12 * 60) late = 0;
     const rec = {
-      date: todayStr, shiftId: shift.id, checkIn: ci.toISOString(), checkOut: null,
-      bio: bioKind, loc, distance, lateMin: Math.max(0, late),
+      date: info.dateStr, shiftId: shift.id, checkIn: ci.toISOString(), checkOut: null,
+      bio: bioKind, loc, distance,
     };
-    const mk = monthKey(ci);
-    const att = LS.get(`att.v1.${mk}`, []).filter(a => a.date !== todayStr);
+    const mk = info.dateStr.slice(0, 7);
+    const att = LS.get(`att.v1.${mk}`, []).filter(a => a.date !== info.dateStr);
     att.push(rec);
     LS.set(`att.v1.${mk}`, att);
     todayMsg = '';
@@ -373,11 +402,10 @@ async function doCheckIn(withBio) {
 }
 
 function doCheckOut() {
-  const now = new Date();
-  const todayStr = dateKey(now);
-  const mk = monthKey(now);
-  const att = LS.get(`att.v1.${mk}`, []).map(a => a.date === todayStr ? Object.assign({}, a, { checkOut: new Date().toISOString() }) : a);
-  LS.set(`att.v1.${mk}`, att);
+  const open = findOpenRecord();
+  if (!open) return;
+  const att = LS.get(`att.v1.${open.mk}`, []).map(a => a.date === open.rec.date ? Object.assign({}, a, { checkOut: new Date().toISOString() }) : a);
+  LS.set(`att.v1.${open.mk}`, att);
   render();
 }
 
@@ -385,7 +413,7 @@ function doCheckOut() {
 function renderShifts(st, sc) {
   let h = '<h2>أنواع الشيفتات</h2><div class="rows">';
   for (const s of sc.shifts) {
-    h += rowHTML(esc(s.name), `من ${s.start} لـ ${s.end}، حوالي ${(shiftMinutes(s) / 60).toLocaleString('ar-EG')} ساعات`, '', false);
+    h += rowHTML(`<span class="dot" style="background:${shiftColor(s.id)}"></span>${esc(s.name)}`, `من ${s.start} لـ ${s.end}، حوالي ${(shiftMinutes(s) / 60).toLocaleString('ar-EG')} ساعات`, '', false);
   }
   h += `</div>
   <label class="field"><span>اسم الشيفت الجديد</span><input type="text" id="newShiftName" placeholder="مثلا: نوبتجية"></label>
@@ -484,7 +512,7 @@ function renderPay(st, sc) {
     for (const a of att) {
       const d = new Date(a.date + 'T12:00:00');
       h += rowHTML(`${DAY_NAMES[d.getDay()]} ${d.getDate().toLocaleString('ar-EG')}`,
-        `دخول ${fmtTime(a.checkIn)}${a.checkOut ? `، خروج ${fmtTime(a.checkOut)}` : ''}${a.lateMin > 0 ? `، تأخير ${a.lateMin.toLocaleString('ar-EG')} د` : ''}`,
+        `دخول ${fmtTime(a.checkIn)}${a.checkOut ? `، خروج ${fmtTime(a.checkOut)}` : ''}`,
         a.checkOut ? fmtHours(workedHours(a)) : 'مفتوح', false);
     }
     h += '</div>';
@@ -526,7 +554,6 @@ function renderSettings(st, sc) {
   h += numField('قيمة بدل الوجبة', 'setMealAmount', st.mealAmount);
 
   h += '<h2>البصمة والموقع</h2>';
-  h += numField('سماحية التأخير بالدقايق', 'setGrace', st.graceMinutes);
   h += numField('نطاق مكان الشغل بالمتر', 'setRadius', st.radiusMeters);
   h += '<table class="facts">'
     + factRow('مكان الشغل', st.workLat != null ? 'محفوظ' : 'مش متظبط', st.workLat != null)
@@ -623,7 +650,6 @@ view.addEventListener('change', e => {
     setIncentiveValue: () => saveSetting({ incentiveValue: num() }),
     setTransportAmount: () => saveSetting({ transportAmount: num() }),
     setMealAmount: () => saveSetting({ mealAmount: num() }),
-    setGrace: () => saveSetting({ graceMinutes: num() }),
     setRadius: () => saveSetting({ radiusMeters: num() }),
     achievedInput: () => {
       const st = getSettings();
