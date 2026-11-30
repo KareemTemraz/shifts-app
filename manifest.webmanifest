@@ -4,6 +4,7 @@
   "description": "سجل شيفتاتك بالبصمة واحسب مرتبك بالحوافز والبدلات",
   "lang": "ar",
   "dir": "rtl",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
