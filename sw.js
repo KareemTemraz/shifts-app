@@ -1,4 +1,4 @@
-const CACHE = 'shifts-pwa-v4';
+const CACHE = 'shifts-pwa-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -25,6 +25,22 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  const core = e.request.mode === 'navigate' ||
+    (url.origin === location.origin && /(index\.html|manifest\.webmanifest|sw\.js)$/.test(url.pathname));
+  if (core) {
+    // Network-first so updates (and installability checks) never see stale files.
+    e.respondWith(
+      fetch(e.request).then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match(e.request, { ignoreSearch: true })
+        .then((hit) => hit || caches.match('./index.html')))
+    );
+    return;
+  }
+  // Cache-first for icons and other static assets.
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((res) => {
       const copy = res.clone();
