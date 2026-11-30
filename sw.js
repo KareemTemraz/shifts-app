@@ -1,4 +1,4 @@
-const CACHE = 'shifts-pwa-v6';
+const CACHE = 'shifts-pwa-v7';
 const ASSETS = [
   './',
   './index.html',
