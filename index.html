@@ -136,8 +136,9 @@ footer { margin-top: 32px; color: var(--ink2); font-size: 13px; border-top: 1px 
       من متصفح كروم على الموبايل:
       <ol>
         <li>دوس على علامة النقط ⋮ فوق على شمال الشاشة.</li>
-        <li>لو لقيت «تثبيت التطبيق» اختارها ودوس «تثبيت». الأيقونة هتظهر على شاشتك زي أي تطبيق.</li>
-        <li>لو مش موجودة: دوس «مشاركة» من نفس القايمة، ومن قايمة المشاركة اختار «إضافة إلى الشاشة الرئيسية».</li>
+        <li>اختار «إضافة إلى الشاشة الرئيسية»، أو «تثبيت التطبيق» لو ظاهرة في القايمة.</li>
+        <li>هيظهرلك خيارين: «تثبيت» بيثبت التطبيق كامل زي أي تطبيق، و«إنشاء اختصار» بيحط لينك على الشاشة بس. اختار «تثبيت» لو موجودة.</li>
+        <li>لو مش لاقي «إضافة إلى الشاشة الرئيسية» في القايمة، في بعض إصدارات كروم ممكن تلاقيها جوه «مشاركة».</li>
       </ol>
     </div>
     <button class="dismiss" id="installDismiss">مش دلوقتي</button>
@@ -580,6 +581,13 @@ function renderSettings(st, sc) {
   if (LS.get('bio.v1', '')) h += `<button class="btn ghost" id="btnResetBio">إعادة ضبط البصمة</button>`;
   h += '<p class="status" id="locMsg"></p>';
   h += '<p class="caption">قف جنب باب الشغل وانت بتدوس على زرار حفظ المكان عشان يتسجل صح.</p>';
+
+  h += '<h2>نسخة احتياطية</h2>';
+  h += '<p class="caption">كل بياناتك (الإعدادات والأسعار ومكان الشغل وسجل الحضور) محفوظة على جهازك بس. نزل نسخة احتياطية قبل ما تمسح بيانات الموقع أو تغير المتصفح.</p>';
+  h += `<button class="btn secondary" id="btnExportBackup">تنزيل نسخة احتياطية</button>`;
+  h += `<button class="btn ghost" id="btnImportBackup">استرجاع نسخة احتياطية</button>`;
+  h += '<input type="file" id="importFile" accept="application/json,.json" hidden>';
+  h += '<p class="status" id="backupMsg"></p>';
   return h;
 }
 
@@ -598,6 +606,48 @@ function render() {
 
 function saveSetting(patch) {
   LS.set('settings.v2', Object.assign(getSettings(), patch));
+}
+
+// ---------- Backup / restore ----------
+const BACKUP_KEY_RE = /^(settings\.|schedule\.|bio\.|att\.|pay\.|installDismissed\.)/;
+function collectBackup() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (BACKUP_KEY_RE.test(k)) {
+      try { data[k] = JSON.parse(localStorage.getItem(k)); } catch (e) { /* skip unreadable key */ }
+    }
+  }
+  return { app: 'shifts-pwa', backupVersion: 1, exportedAt: new Date().toISOString(), data };
+}
+function downloadBackup() {
+  const blob = new Blob([JSON.stringify(collectBackup(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'shifts-backup-' + dateKey(new Date()) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function importBackup(file) {
+  const setMsg = (txt) => { const m = document.getElementById('backupMsg'); if (m) m.textContent = txt; };
+  const reader = new FileReader();
+  reader.onload = () => {
+    let b;
+    try { b = JSON.parse(reader.result); } catch (e) { b = null; }
+    if (!b || typeof b !== 'object' || !b.data || typeof b.data !== 'object') {
+      setMsg('الملف ده مش نسخة احتياطية صالحة.');
+      return;
+    }
+    if (!confirm('استرجاع النسخة هيستبدل البيانات الحالية على الجهاز. متأكد؟')) return;
+    Object.keys(b.data).forEach(k => {
+      if (BACKUP_KEY_RE.test(k)) LS.set(k, b.data[k]);
+    });
+    render();
+    setMsg('اترجعت النسخة الاحتياطية بنجاح.');
+  };
+  reader.readAsText(file);
 }
 
 view.addEventListener('click', async e => {
@@ -658,10 +708,22 @@ view.addEventListener('click', async e => {
     return;
   }
   if (t.id === 'btnResetBio') { LS.set('bio.v1', ''); render(); return; }
+  if (t.id === 'btnExportBackup') {
+    downloadBackup();
+    const m = document.getElementById('backupMsg');
+    if (m) m.textContent = 'اتنزلت النسخة الاحتياطية. احتفظ بالملف في مكان آمن.';
+    return;
+  }
+  if (t.id === 'btnImportBackup') { document.getElementById('importFile').click(); return; }
 });
 
 view.addEventListener('change', e => {
   const id = e.target.id;
+  if (id === 'importFile') {
+    if (e.target.files && e.target.files[0]) importBackup(e.target.files[0]);
+    e.target.value = '';
+    return;
+  }
   const num = () => Number(e.target.value) || 0;
   const map = {
     setShiftRate: () => saveSetting({ shiftRate: num() }),
